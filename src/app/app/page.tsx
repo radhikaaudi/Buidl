@@ -1,11 +1,11 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import { BuyerCard } from '@/components/BuyerCard';
 import { LetterPanel } from '@/components/LetterPanel';
-import { parseInvoiceCSV } from '@/lib/parse';
-import { DEMO_SUPPLIER, seedInvoices } from '@/lib/seed';
+import { ConnectPanel } from '@/components/ConnectPanel';
+import { DEMO_SUPPLIER } from '@/lib/seed';
 import { DEFAULT_BANK_RATE } from '@/lib/interest';
 import { AGENT_STYLE, formatTime, inr, inrShort } from '@/lib/format';
 import type {
@@ -31,7 +31,13 @@ export default function Home() {
     letter: GeneratedLetter;
   } | null>(null);
 
-  const fileRef = useRef<HTMLInputElement>(null);
+  function reset() {
+    setResult(null);
+    setStage('idle');
+    setError(null);
+    setWarnings([]);
+    setShowLog(false);
+  }
 
   async function analyse(invoices: Invoice[]) {
     setStage('analysing');
@@ -50,23 +56,6 @@ export default function Home() {
       setError(e instanceof Error ? e.message : String(e));
       setStage('idle');
     }
-  }
-
-  function loadDemo() {
-    setWarnings([]);
-    setSupplierName(DEMO_SUPPLIER);
-    void analyse(seedInvoices());
-  }
-
-  async function onFile(file: File) {
-    const text = await file.text();
-    const parsed = parseInvoiceCSV(text);
-    setWarnings(parsed.warnings);
-    if (parsed.invoices.length === 0) {
-      setError('No usable rows found. Check that the file has buyer, date and amount columns.');
-      return;
-    }
-    void analyse(parsed.invoices);
   }
 
   async function draftLetter(buyer: BuyerAssessment) {
@@ -91,75 +80,44 @@ export default function Home() {
   }
 
   return (
-    <main className="min-h-screen bg-zinc-950 text-zinc-100">
+    <main className="min-h-screen bg-[#05070a] text-slate-200">
       <div className="mx-auto max-w-5xl px-5 py-10 sm:px-8">
         <header className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <Link href="/" className="text-2xl font-bold tracking-tight">
-              DUE<span className="text-amber-400">45</span>
+            <Link href="/" className="text-2xl font-bold tracking-tight text-white">
+              DUE<span className="text-emerald-400">45</span>
             </Link>
-            <p className="mt-1 text-sm text-zinc-400">
+            <p className="mt-1 text-sm text-slate-400">
               Get paid what you are owed — including the interest the law already gives you.
             </p>
           </div>
           {result && (
-            <button
-              onClick={() => setShowLog((v) => !v)}
-              className="rounded-lg border border-zinc-800 px-3 py-1.5 text-xs text-zinc-400 transition hover:bg-zinc-900"
-            >
-              {showLog ? 'Hide' : 'Show'} decision log ({result.log.length})
-            </button>
+            <div className="flex flex-wrap gap-2">
+              <button
+                onClick={reset}
+                className="rounded-lg border border-white/10 px-3 py-1.5 text-xs text-slate-400 transition hover:bg-white/5 hover:text-white"
+              >
+                Start over
+              </button>
+              <button
+                onClick={() => setShowLog((v) => !v)}
+                className="rounded-lg border border-white/10 px-3 py-1.5 text-xs text-slate-400 transition hover:bg-white/5 hover:text-white"
+              >
+                {showLog ? 'Hide' : 'Show'} decision log ({result.log.length})
+              </button>
+            </div>
           )}
         </header>
 
         {stage === 'idle' && !result && (
-          <section className="mt-10 rounded-2xl border border-zinc-800 bg-zinc-900/40 p-8">
-            <h2 className="text-lg font-semibold">Start with your overdue invoices</h2>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-400">
-              Export an outstanding-receivables report from Tally, Zoho Books, QuickBooks or
-              Excel and drop it in. We read the columns automatically — no template needed.
-            </p>
-
-            <div className="mt-6 flex flex-wrap gap-3">
-              <button
-                onClick={loadDemo}
-                className="rounded-lg bg-amber-400 px-4 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-amber-300"
-              >
-                See it with sample data
-              </button>
-              <button
-                onClick={() => fileRef.current?.click()}
-                className="rounded-lg border border-zinc-700 px-4 py-2.5 text-sm text-zinc-200 transition hover:bg-zinc-800"
-              >
-                Upload a CSV
-              </button>
-              <input
-                ref={fileRef}
-                type="file"
-                accept=".csv,text/csv"
-                className="hidden"
-                onChange={(e) => {
-                  const f = e.target.files?.[0];
-                  if (f) void onFile(f);
-                }}
-              />
-            </div>
-
-            <div className="mt-8 grid gap-4 border-t border-zinc-800 pt-6 sm:grid-cols-3">
-              <Fact
-                title="45 days"
-                body="A registered MSME must be paid within 45 days. Past that, the clock starts."
-              />
-              <Fact
-                title="3x bank rate"
-                body="Compound interest with monthly rests is owed on every late rupee."
-              />
-              <Fact
-                title="Section 43B(h)"
-                body="Your buyer cannot claim the expense against tax until they actually pay you."
-              />
-            </div>
-          </section>
+          <ConnectPanel
+            onInvoices={(invoices, w) => {
+              setWarnings(w);
+              setError(null);
+              void analyse(invoices);
+            }}
+            onError={(m) => setError(m)}
+          />
         )}
 
         {error && (
@@ -180,9 +138,9 @@ export default function Home() {
         )}
 
         {stage === 'analysing' && (
-          <div className="mt-10 rounded-2xl border border-zinc-800 bg-zinc-900/40 p-10 text-center">
-            <div className="mx-auto h-6 w-6 animate-spin rounded-full border-2 border-zinc-700 border-t-amber-400" />
-            <p className="mt-4 text-sm text-zinc-400">
+          <div className="mt-10 rounded-2xl border border-white/10 bg-white/[0.02] p-10 text-center">
+            <div className="mx-auto h-6 w-6 animate-spin rounded-full border-2 border-white/15 border-t-emerald-400" />
+            <p className="mt-4 text-sm text-slate-400">
               Calculating statutory interest and deciding how hard each buyer can be pushed…
             </p>
           </div>
@@ -190,10 +148,10 @@ export default function Home() {
 
         {result && stage === 'done' && (
           <>
-            <section className="mt-8 rounded-2xl border border-zinc-800 bg-gradient-to-b from-zinc-900 to-zinc-900/40 p-6 sm:p-8">
-              <p className="text-sm text-zinc-400">Your buyers are holding</p>
+            <section className="mt-8 rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.04] to-transparent p-6 sm:p-8">
+              <p className="text-sm text-slate-400">Your buyers are holding</p>
               <div className="mt-1 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                <span className="text-4xl font-bold tracking-tight tabular-nums sm:text-5xl">
+                <span className="text-4xl font-bold tracking-tight tabular-nums text-white sm:text-5xl">
                   {inr(result.summary.totalOutstanding)}
                 </span>
                 <span className="text-lg font-medium tabular-nums text-amber-400">
@@ -201,72 +159,72 @@ export default function Home() {
                 </span>
               </div>
 
-              <div className="mt-6 grid grid-cols-2 gap-4 border-t border-zinc-800 pt-5 sm:grid-cols-4">
+              <div className="mt-6 grid grid-cols-2 gap-4 border-t border-white/10 pt-5 sm:grid-cols-4">
                 <Stat label="Total claim" value={inrShort(result.summary.totalClaim)} />
                 <Stat label="Invoices" value={String(result.summary.invoiceCount)} />
                 <Stat label="Buyers" value={String(result.summary.buyerCount)} />
                 <Stat label="Worst overdue" value={`${result.summary.worstDaysOverdue}d`} />
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-zinc-800 pt-5">
-                <label className="flex items-center gap-2 text-xs text-zinc-500">
+              <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-white/10 pt-5">
+                <label className="flex items-center gap-2 text-xs text-slate-500">
                   Your business name
                   <input
                     value={supplierName}
                     onChange={(e) => setSupplierName(e.target.value)}
-                    className="w-56 rounded-lg border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-sm text-zinc-200 outline-none focus:border-zinc-600"
+                    className="w-56 rounded-lg border border-white/10 bg-[#05070a] px-2.5 py-1.5 text-sm text-slate-200 outline-none focus:border-emerald-500/40"
                   />
                 </label>
-                <label className="flex items-center gap-2 text-xs text-zinc-500">
+                <label className="flex items-center gap-2 text-xs text-slate-500">
                   RBI bank rate %
                   <input
                     type="number"
                     step="0.25"
                     value={bankRate}
                     onChange={(e) => setBankRate(Number(e.target.value))}
-                    className="w-20 rounded-lg border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-sm tabular-nums text-zinc-200 outline-none focus:border-zinc-600"
+                    className="w-20 rounded-lg border border-white/10 bg-[#05070a] px-2.5 py-1.5 text-sm tabular-nums text-slate-200 outline-none focus:border-emerald-500/40"
                   />
                 </label>
                 <button
                   onClick={() => result && void analyse(result.buyers.flatMap((b) => b.invoices))}
-                  className="rounded-lg border border-zinc-700 px-3 py-1.5 text-xs text-zinc-300 transition hover:bg-zinc-800"
+                  className="rounded-lg border border-white/15 px-3 py-1.5 text-xs text-slate-300 transition hover:bg-white/5"
                 >
                   Recalculate
                 </button>
               </div>
 
               {result.degraded && (
-                <p className="mt-4 rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-xs text-zinc-500">
+                <p className="mt-4 rounded-lg border border-white/10 bg-[#05070a] px-3 py-2 text-xs text-slate-500">
                   Running on built-in rules — set{' '}
-                  <code className="text-zinc-400">GEMINI_API_KEY</code> in{' '}
-                  <code className="text-zinc-400">.env.local</code> for agent-written reasoning
+                  <code className="text-slate-400">GEMINI_API_KEY</code> in{' '}
+                  <code className="text-slate-400">.env.local</code> for agent-written reasoning
                   and letters.
                 </p>
               )}
             </section>
 
             {showLog && (
-              <section className="mt-6 rounded-2xl border border-zinc-800 bg-zinc-950 p-5">
-                <h2 className="text-sm font-semibold text-zinc-300">Decision log</h2>
-                <p className="mt-1 text-xs text-zinc-600">
+              <section className="mt-6 rounded-2xl border border-white/10 bg-[#05070a] p-5">
+                <h2 className="text-sm font-semibold text-slate-300">Decision log</h2>
+                <p className="mt-1 text-xs text-slate-600">
                   Every call the agents made, and why. This is the audit trail.
                 </p>
                 <div className="mt-4 space-y-3">
                   {result.log.map((entry, i) => (
-                    <div key={i} className="border-l-2 border-zinc-800 pl-3">
+                    <div key={i} className="border-l-2 border-white/10 pl-3">
                       <div className="flex flex-wrap items-center gap-2 text-xs">
-                        <span className="font-mono text-zinc-600">
+                        <span className="font-mono text-slate-600">
                           {formatTime(entry.timestamp)}
                         </span>
                         <span
-                          className={`font-medium ${AGENT_STYLE[entry.agent] ?? 'text-zinc-400'}`}
+                          className={`font-medium ${AGENT_STYLE[entry.agent] ?? 'text-slate-400'}`}
                         >
                           {entry.agent}
                         </span>
-                        <span className="text-zinc-500">{entry.subject}</span>
+                        <span className="text-slate-500">{entry.subject}</span>
                       </div>
-                      <p className="mt-0.5 text-sm text-zinc-300">{entry.decision}</p>
-                      <p className="mt-0.5 text-xs leading-relaxed text-zinc-500">
+                      <p className="mt-0.5 text-sm text-slate-300">{entry.decision}</p>
+                      <p className="mt-0.5 text-xs leading-relaxed text-slate-500">
                         {entry.reasoning}
                       </p>
                     </div>
@@ -276,7 +234,7 @@ export default function Home() {
             )}
 
             <section className="mt-6 space-y-3">
-              <h2 className="text-sm font-semibold text-zinc-400">
+              <h2 className="text-sm font-semibold text-slate-400">
                 Buyers, ranked by what they owe
               </h2>
               {result.buyers.map((b) => (
@@ -289,7 +247,7 @@ export default function Home() {
               ))}
             </section>
 
-            <p className="mt-8 rounded-xl border border-zinc-900 bg-zinc-900/30 px-4 py-3 text-xs leading-relaxed text-zinc-600">
+            <p className="mt-8 rounded-xl border border-white/5 bg-white/[0.02] px-4 py-3 text-xs leading-relaxed text-slate-600">
               Interest figures are estimates based on the MSMED Act and the bank rate you set
               above. Every calculation shows its working — please confirm with your CA before
               relying on it. DUE45 prepares documents for you to send from your own address; it
@@ -313,17 +271,9 @@ export default function Home() {
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <div className="text-xs uppercase tracking-wide text-zinc-500">{label}</div>
-      <div className="mt-0.5 text-lg font-semibold tabular-nums text-zinc-200">{value}</div>
+      <div className="text-xs uppercase tracking-wide text-slate-500">{label}</div>
+      <div className="mt-0.5 text-lg font-semibold tabular-nums text-slate-200">{value}</div>
     </div>
   );
 }
 
-function Fact({ title, body }: { title: string; body: string }) {
-  return (
-    <div>
-      <div className="text-sm font-semibold text-amber-400">{title}</div>
-      <p className="mt-1 text-xs leading-relaxed text-zinc-500">{body}</p>
-    </div>
-  );
-}

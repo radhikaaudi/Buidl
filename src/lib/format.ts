@@ -30,7 +30,7 @@ export function formatTime(iso: string): string {
 
 /** Tailwind classes per posture. Deliberately: softer postures read calmer. */
 export const POSTURE_STYLE: Record<Posture, string> = {
-  never_contact: 'bg-zinc-800 text-zinc-400 ring-zinc-700',
+  never_contact: 'bg-white/[0.06] text-slate-400 ring-white/10',
   leave_alone: 'bg-emerald-950 text-emerald-300 ring-emerald-900',
   gentle: 'bg-sky-950 text-sky-300 ring-sky-900',
   tax_angle: 'bg-amber-950 text-amber-300 ring-amber-900',
@@ -42,5 +42,5 @@ export const AGENT_STYLE: Record<string, string> = {
   RiskJudge: 'text-amber-400',
   Writer: 'text-violet-400',
   Analyst: 'text-emerald-400',
-  System: 'text-zinc-500',
+  System: 'text-slate-500',
 };
