@@ -25,7 +25,16 @@ import type {
 import { POSTURE_ORDER } from './types';
 import { taxExposure } from './interest';
 
-const MODEL = process.env.GEMINI_MODEL ?? 'gemini-2.5-flash';
+/**
+ * `gemini-flash-latest` is an alias that tracks the current Flash model, so it
+ * cannot rot the way a pinned version can — we lost an afternoon to
+ * `gemini-2.5-flash` being closed to new users without notice.
+ *
+ * FALLBACK_MODEL covers the case where even the alias fails. A model 404 must
+ * never be what kills a live demo.
+ */
+const MODEL = process.env.GEMINI_MODEL ?? 'gemini-flash-latest';
+const FALLBACK_MODEL = 'gemini-3.6-flash';
 
 function client(): GoogleGenAI | null {
   const apiKey = process.env.GEMINI_API_KEY;
@@ -35,6 +44,42 @@ function client(): GoogleGenAI | null {
 
 export function geminiConfigured(): boolean {
   return Boolean(process.env.GEMINI_API_KEY);
+}
+
+function isModelUnavailable(error: unknown): boolean {
+  const message = error instanceof Error ? error.message : String(error);
+  return /404|NOT_FOUND|no longer available|not found/i.test(message);
+}
+
+interface GenerateArgs {
+  contents: string;
+  systemInstruction: string;
+  responseSchema: unknown;
+  temperature: number;
+}
+
+/** One generateContent call, retried once on the fallback model if the primary is gone. */
+async function generate(ai: GoogleGenAI, args: GenerateArgs): Promise<string> {
+  const call = (model: string) =>
+    ai.models.generateContent({
+      model,
+      contents: args.contents,
+      config: {
+        systemInstruction: args.systemInstruction,
+        responseMimeType: 'application/json',
+        // The SDK's schema type is stricter than the shape we build here.
+        responseSchema: args.responseSchema as never,
+        temperature: args.temperature,
+      },
+    });
+
+  try {
+    return (await call(MODEL)).text ?? '';
+  } catch (error) {
+    if (MODEL === FALLBACK_MODEL || !isModelUnavailable(error)) throw error;
+    console.warn(`[due45] ${MODEL} unavailable, retrying on ${FALLBACK_MODEL}`);
+    return (await call(FALLBACK_MODEL)).text ?? '';
+  }
 }
 
 function logEntry(
@@ -133,18 +178,14 @@ export async function runRiskJudge(
   }));
 
   try {
-    const response = await ai.models.generateContent({
-      model: MODEL,
+    const text = await generate(ai, {
       contents: `Decide the posture for each buyer. All amounts are in INR.\n\n${JSON.stringify(payload, null, 2)}`,
-      config: {
-        systemInstruction: RISK_JUDGE_SYSTEM,
-        responseMimeType: 'application/json',
-        responseSchema: riskSchema,
-        temperature: 0.2,
-      },
+      systemInstruction: RISK_JUDGE_SYSTEM,
+      responseSchema: riskSchema,
+      temperature: 0.2,
     });
 
-    const parsed = JSON.parse(response.text ?? '{}') as { decisions?: RiskDecision[] };
+    const parsed = JSON.parse(text || '{}') as { decisions?: RiskDecision[] };
     const decisions = new Map(
       (parsed.decisions ?? []).map((d) => [d.buyer.toLowerCase().trim(), d]),
     );
@@ -215,6 +256,11 @@ Tone by posture:
 - tax_angle: factual and helpful, addressed to the finance/accounts team. Explain plainly that under Section 43B(h) of the Income Tax Act an unpaid MSME invoice cannot be claimed as a deduction, so clearing it before year end is in their interest too. Frame it as flagging something useful to them, NOT as a threat. Mention statutory interest under the MSMED Act once, neutrally, as a fact rather than a demand.
 - formal: businesslike and firm. Reference the MSMED Act 45-day requirement, the interest accruing, and that MSME Samadhaan is available. Still courteous — never threatening, insulting, or emotional.
 
+Formatting — this is an email a busy finance clerk has to scan, not an essay:
+- Separate every paragraph with a blank line (\\n\\n). Never return one unbroken block of text.
+- Open with a salutation line, then 2-4 short paragraphs, then a sign-off on its own line.
+- Two or three sentences per paragraph at most.
+
 Hard rules:
 - Never fabricate figures. Use only the numbers given to you.
 - Never threaten legal action beyond factually noting that a remedy exists.
@@ -282,18 +328,14 @@ export async function runWriter(
   };
 
   try {
-    const response = await ai.models.generateContent({
-      model: MODEL,
+    const text = await generate(ai, {
       contents: `Draft the email. Facts (INR):\n\n${JSON.stringify(facts, null, 2)}`,
-      config: {
-        systemInstruction: WRITER_SYSTEM,
-        responseMimeType: 'application/json',
-        responseSchema: letterSchema,
-        temperature: 0.4,
-      },
+      systemInstruction: WRITER_SYSTEM,
+      responseSchema: letterSchema,
+      temperature: 0.4,
     });
 
-    const parsed = JSON.parse(response.text ?? '{}') as Partial<GeneratedLetter>;
+    const parsed = JSON.parse(text || '{}') as Partial<GeneratedLetter>;
     if (!parsed.subject || !parsed.body) throw new Error('Model returned an incomplete letter.');
 
     log.push(

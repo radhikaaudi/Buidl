@@ -42,3 +42,6 @@ next-env.d.ts
 
 # DUE45 agent run output (regenerated every run)
 decision-log.json
+
+# ...but keep the template so a fresh clone knows what to set
+!.env.example
