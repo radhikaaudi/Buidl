@@ -1,0 +1,46 @@
+# Free, unattended daily run — no Cloud Scheduler, no billing account.
+#
+# Two jobs this does for the submission:
+#   1. It is the "playbooks running continuously in production" evidence the
+#      hackathon rules ask for. Every run leaves a timestamped log you can
+#      screenshot — ideally one that fired on a day nobody was working.
+#   2. It catches regressions in the interest maths before a customer sees them.
+#
+# GitHub cron is best-effort and can lag by a few minutes. That is fine here.
+
+name: Daily agent run
+
+on:
+  schedule:
+    - cron: '30 0 * * *' # 06:00 IST
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - run: npm ci
+
+      - name: Verify statutory interest logic
+        run: npm run verify
+
+      - name: Run the agents over the portfolio
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: npx tsx scripts/daily.ts
+
+      - name: Keep the decision log as an artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: decision-log-${{ github.run_number }}
+          path: decision-log.json
+          if-no-files-found: warn
+          retention-days: 90
