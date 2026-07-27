@@ -10,7 +10,9 @@ import {
   daysBetween,
   addDays,
   taxExposure,
+  isCovered,
   STATUTORY_DAYS,
+  STATUTORY_DAYS_NO_AGREEMENT,
 } from '../src/lib/interest';
 import { assessPortfolio, defaultPosture } from '../src/lib/assess';
 import { parseInvoiceCSV, parseFlexibleDate, parseAmount, mapHeaders } from '../src/lib/parse';
@@ -31,11 +33,12 @@ function check(name: string, fn: () => void) {
 
 console.log('\nDates & appointed day');
 
-check('45-day cap applies when no due date is given', () => {
+check('no written agreement means 15 days, not 45', () => {
   const ad = appointedDay({
     id: '1', buyer: 'X', invoiceNumber: '1', invoiceDate: '2026-01-01', amount: 1000,
   });
-  assert.equal(ad, addDays('2026-01-01', STATUTORY_DAYS));
+  assert.equal(ad, addDays('2026-01-01', STATUTORY_DAYS_NO_AGREEMENT));
+  assert.equal(ad, '2026-01-16');
 });
 
 check('an agreed date earlier than 45 days wins', () => {
@@ -100,6 +103,13 @@ check('the working is shown for a CA to verify', () => {
 
 check('43B(h) exposure is the disallowed deduction at the tax rate', () => {
   assert.equal(taxExposure(400000, 25), 100000);
+});
+
+check('only micro and small enterprises get the statutory remedies', () => {
+  assert.equal(isCovered('micro'), true);
+  assert.equal(isCovered('small'), true);
+  assert.equal(isCovered('medium'), false, 'medium enterprises are NOT covered by 43B(h)');
+  assert.equal(isCovered('unregistered'), false);
 });
 
 console.log('\nPosture rules');

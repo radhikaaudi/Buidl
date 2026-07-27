@@ -20,8 +20,20 @@
 
 import type { InterestResult, Invoice } from './types';
 
-/** Maximum permissible credit period, in days, before the statutory clock runs. */
+/**
+ * Maximum permissible credit period where a WRITTEN AGREEMENT exists.
+ * An agreed period longer than this is unenforceable for these purposes.
+ */
 export const STATUTORY_DAYS = 45;
+
+/**
+ * Credit period where there is NO written agreement.
+ *
+ * This catches most small suppliers: they work off a verbal understanding or a
+ * bare PO with no stated terms, so their clock starts at day 15, not day 45.
+ * Defaulting everyone to 45 understates what they are owed.
+ */
+export const STATUTORY_DAYS_NO_AGREEMENT = 15;
 
 /** Statutory multiplier applied to the RBI bank rate. */
 export const RATE_MULTIPLIER = 3;
@@ -54,13 +66,17 @@ export function daysBetween(fromISO: string, toISO: string): number {
 }
 
 /**
- * The statutory appointed day: the agreed due date, but never later than
- * STATUTORY_DAYS after the invoice date. An agreed date beyond the cap is
- * unenforceable for this purpose, so the cap wins.
+ * The statutory appointed day.
+ *
+ *  - No written agreement (no agreed due date on record) → 15 days.
+ *  - Written agreement → the agreed date, capped at 45 days. An agreed date
+ *    beyond the cap is unenforceable for this purpose, so the cap wins.
  */
 export function appointedDay(invoice: Invoice): string {
+  if (!invoice.dueDate) {
+    return addDays(invoice.invoiceDate, STATUTORY_DAYS_NO_AGREEMENT);
+  }
   const cap = addDays(invoice.invoiceDate, STATUTORY_DAYS);
-  if (!invoice.dueDate) return cap;
   return invoice.dueDate < cap ? invoice.dueDate : cap;
 }
 
@@ -152,13 +168,51 @@ function fmt(n: number): string {
 /**
  * Section 43B(h) exposure.
  *
- * Where a buyer has not actually paid an MSME supplier within the permitted
- * period, the expense is disallowed as a deduction for that year — so the
- * unpaid amount effectively lands in the buyer's taxable income.
+ * Where a buyer has not actually paid the supplier within the permitted period,
+ * the expense is allowed as a deduction only in the year of ACTUAL payment —
+ * so the unpaid amount effectively lands in the buyer's taxable income for the
+ * current year.
  *
- * This is the lever the Writer agent uses: it gives the buyer's own finance
- * team a self-interested reason to release payment, with no threat involved.
+ * ⚠️ ELIGIBILITY: Section 43B(h) and the Section 15/16 protections cover MICRO
+ * and SMALL enterprises. A MEDIUM enterprise does not get this lever, and the
+ * letters must not claim it does. See `SUPPLIER_CLASSES`.
+ *
+ * This is what the Writer agent leans on: it gives the buyer's own finance team
+ * a self-interested reason to release payment, with no threat involved.
  */
 export function taxExposure(outstanding: number, corporateTaxRate = 25): number {
   return round2(outstanding * (corporateTaxRate / 100));
+}
+
+/**
+ * Udyam classification of the supplier. Only micro and small enterprises get
+ * the delayed-payment remedies — this is an eligibility gate, not a detail.
+ */
+export type SupplierClass = 'micro' | 'small' | 'medium' | 'unregistered';
+
+export const SUPPLIER_CLASSES: Record<SupplierClass, { label: string; covered: boolean; note: string }> = {
+  micro: {
+    label: 'Micro enterprise',
+    covered: true,
+    note: 'Covered by the MSMED delayed-payment provisions and Section 43B(h).',
+  },
+  small: {
+    label: 'Small enterprise',
+    covered: true,
+    note: 'Covered by the MSMED delayed-payment provisions and Section 43B(h).',
+  },
+  medium: {
+    label: 'Medium enterprise',
+    covered: false,
+    note: 'Medium enterprises are NOT covered by the delayed-payment interest provisions or Section 43B(h). Chase the principal, but do not claim statutory interest or the tax lever.',
+  },
+  unregistered: {
+    label: 'Not Udyam-registered',
+    covered: false,
+    note: 'Without Udyam registration these remedies are unavailable. Registering is free at udyamregistration.gov.in and takes minutes.',
+  },
+};
+
+export function isCovered(supplierClass: SupplierClass): boolean {
+  return SUPPLIER_CLASSES[supplierClass].covered;
 }
