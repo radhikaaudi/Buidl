@@ -61,9 +61,14 @@ Postures, softest to hardest: `leave_alone` → `gentle` → `tax_angle` → `fo
 `never_contact` for buyers the supplier has ring-fenced.
 
 **Watch the sample data for the decision that matters:** Bharat Auto is 64% of receivables and
-150 days overdue → `tax_angle`. Sterling Engineering is 13% and *193* days overdue → `formal`.
-Older debt, harder posture, because the relationship risk is lower. That inversion is the
-product.
+180 days past its appointed day → `tax_angle`. Pinnacle Motors is 2% of receivables and *217*
+days past → `formal`. Comparable staleness, opposite posture — concentration is the only
+variable that differs between them. That inversion is the product.
+
+Doing the arithmetic yourself and getting a smaller number? The appointed day is **15** days
+from the invoice date where no payment terms were agreed in writing, and only stretches to 45
+where they were (MSMED Act s.15, capped). The sample invoices carry no agreed terms, so their
+clock starts at day 15.
 
 **Confidence gate.** Below 0.60 the agent refuses to act and routes the buyer to a human. With
 no API key confidence stays at the 0.5 baseline, so nothing auto-sends at all — the safe

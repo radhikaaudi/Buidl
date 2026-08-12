@@ -167,22 +167,22 @@ export default function Home() {
               </div>
 
               <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-white/10 pt-5">
-                <label className="flex items-center gap-2 text-xs text-slate-500">
+                <label className="flex items-center gap-2 text-xs text-muted">
                   Your business name
                   <input
                     value={supplierName}
                     onChange={(e) => setSupplierName(e.target.value)}
-                    className="w-56 rounded-lg border border-white/10 bg-[#05070a] px-2.5 py-1.5 text-sm text-slate-200 outline-none focus:border-emerald-500/40"
+                    className="w-56 rounded-lg border border-white/10 bg-[#05070a] px-2.5 py-1.5 text-sm text-slate-200 focus:border-emerald-500/40"
                   />
                 </label>
-                <label className="flex items-center gap-2 text-xs text-slate-500">
+                <label className="flex items-center gap-2 text-xs text-muted">
                   RBI bank rate %
                   <input
                     type="number"
                     step="0.25"
                     value={bankRate}
                     onChange={(e) => setBankRate(Number(e.target.value))}
-                    className="w-20 rounded-lg border border-white/10 bg-[#05070a] px-2.5 py-1.5 text-sm tabular-nums text-slate-200 outline-none focus:border-emerald-500/40"
+                    className="w-20 rounded-lg border border-white/10 bg-[#05070a] px-2.5 py-1.5 text-sm tabular-nums text-slate-200 focus:border-emerald-500/40"
                   />
                 </label>
                 <button
@@ -194,7 +194,7 @@ export default function Home() {
               </div>
 
               {result.degraded && (
-                <p className="mt-4 rounded-lg border border-white/10 bg-[#05070a] px-3 py-2 text-xs text-slate-500">
+                <p className="mt-4 rounded-lg border border-white/10 bg-[#05070a] px-3 py-2 text-xs text-muted">
                   Running on built-in rules — set{' '}
                   <code className="text-slate-400">GEMINI_API_KEY</code> in{' '}
                   <code className="text-slate-400">.env.local</code> for agent-written reasoning
@@ -206,14 +206,14 @@ export default function Home() {
             {showLog && (
               <section className="mt-6 rounded-2xl border border-white/10 bg-[#05070a] p-5">
                 <h2 className="text-sm font-semibold text-slate-300">Decision log</h2>
-                <p className="mt-1 text-xs text-slate-600">
+                <p className="mt-1 text-xs text-muted">
                   Every call the agents made, and why. This is the audit trail.
                 </p>
                 <div className="mt-4 space-y-3">
                   {result.log.map((entry, i) => (
                     <div key={i} className="border-l-2 border-white/10 pl-3">
                       <div className="flex flex-wrap items-center gap-2 text-xs">
-                        <span className="font-mono text-slate-600">
+                        <span className="font-mono text-muted">
                           {formatTime(entry.timestamp)}
                         </span>
                         <span
@@ -221,10 +221,10 @@ export default function Home() {
                         >
                           {entry.agent}
                         </span>
-                        <span className="text-slate-500">{entry.subject}</span>
+                        <span className="text-muted">{entry.subject}</span>
                       </div>
                       <p className="mt-0.5 text-sm text-slate-300">{entry.decision}</p>
-                      <p className="mt-0.5 text-xs leading-relaxed text-slate-500">
+                      <p className="mt-0.5 text-xs leading-relaxed text-muted">
                         {entry.reasoning}
                       </p>
                     </div>
@@ -247,7 +247,7 @@ export default function Home() {
               ))}
             </section>
 
-            <p className="mt-8 rounded-xl border border-white/5 bg-white/[0.02] px-4 py-3 text-xs leading-relaxed text-slate-600">
+            <p className="mt-8 rounded-xl border border-white/5 bg-white/[0.02] px-4 py-3 text-xs leading-relaxed text-muted">
               Interest figures are estimates based on the MSMED Act and the bank rate you set
               above. Every calculation shows its working — please confirm with your CA before
               relying on it. DUE45 prepares documents for you to send from your own address; it
@@ -271,7 +271,7 @@ export default function Home() {
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <div className="text-xs uppercase tracking-wide text-slate-500">{label}</div>
+      <div className="text-xs uppercase tracking-wide text-muted">{label}</div>
       <div className="mt-0.5 text-lg font-semibold tabular-nums text-slate-200">{value}</div>
     </div>
   );

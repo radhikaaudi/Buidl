@@ -44,7 +44,7 @@ export function LetterPanel({ buyer, letter, onClose }: Props) {
               >
                 {POSTURE_LABEL[buyer.posture]}
               </span>
-              <span className="text-slate-500">{letter.channel}</span>
+              <span className="text-muted">{letter.channel}</span>
             </div>
           </div>
           <button
@@ -87,7 +87,7 @@ export function LetterPanel({ buyer, letter, onClose }: Props) {
             >
               Open in email
             </a>
-            <p className="text-xs text-slate-600">
+            <p className="text-xs text-muted">
               Review before sending — it goes out from your address, in your name.
             </p>
           </div>

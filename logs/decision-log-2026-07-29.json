@@ -1,0 +1,155 @@
+{
+  "runAt": "2026-07-29T06:50:06.021Z",
+  "finishedAt": "2026-07-29T06:50:06.065Z",
+  "geminiConfigured": false,
+  "degraded": true,
+  "summary": {
+    "totalOutstanding": 2222500,
+    "totalInterest": 157212.48,
+    "totalClaim": 2379712.48,
+    "invoiceCount": 27,
+    "buyerCount": 9,
+    "worstDaysOverdue": 223
+  },
+  "postures": [
+    {
+      "buyer": "Bharat Auto Components Ltd",
+      "posture": "tax_angle",
+      "confidence": 0.5,
+      "reasoning": "Overdue 180 days and 64% of your receivables. Their finance team has a tax reason to release this — lead with 43B(h), not pressure.",
+      "outstanding": 1424000,
+      "statutoryInterest": 105665.5
+    },
+    {
+      "buyer": "Sterling Engineering Pvt Ltd",
+      "posture": "formal",
+      "confidence": 0.5,
+      "reasoning": "Overdue 223 days with no resolution. Escalation is now proportionate.",
+      "outstanding": 288500,
+      "statutoryInterest": 30541.6
+    },
+    {
+      "buyer": "Nova Electricals",
+      "posture": "tax_angle",
+      "confidence": 0.5,
+      "reasoning": "Overdue 103 days and 7% of your receivables. Their finance team has a tax reason to release this — lead with 43B(h), not pressure.",
+      "outstanding": 163500,
+      "statutoryInterest": 6887
+    },
+    {
+      "buyer": "Kesari Industries",
+      "posture": "gentle",
+      "confidence": 0.5,
+      "reasoning": "Overdue by 47 days. A polite nudge should be enough at this stage.",
+      "outstanding": 109500,
+      "statutoryInterest": 1702.34
+    },
+    {
+      "buyer": "Deccan Fabricators",
+      "posture": "tax_angle",
+      "confidence": 0.5,
+      "reasoning": "Overdue 133 days and 4% of your receivables. Their finance team has a tax reason to release this — lead with 43B(h), not pressure.",
+      "outstanding": 91500,
+      "statutoryInterest": 5540.82
+    },
+    {
+      "buyer": "Orion Tools & Dies",
+      "posture": "gentle",
+      "confidence": 0.5,
+      "reasoning": "Overdue by 53 days. A polite nudge should be enough at this stage.",
+      "outstanding": 55500,
+      "statutoryInterest": 1306.25
+    },
+    {
+      "buyer": "Pinnacle Motors",
+      "posture": "formal",
+      "confidence": 0.5,
+      "reasoning": "Overdue 217 days with no resolution. Escalation is now proportionate.",
+      "outstanding": 38500,
+      "statutoryInterest": 4126.66
+    },
+    {
+      "buyer": "Vertex Plastics",
+      "posture": "tax_angle",
+      "confidence": 0.5,
+      "reasoning": "Overdue 83 days and 1% of your receivables. Their finance team has a tax reason to release this — lead with 43B(h), not pressure.",
+      "outstanding": 29500,
+      "statutoryInterest": 1040.94
+    },
+    {
+      "buyer": "Sunrise Packaging",
+      "posture": "gentle",
+      "confidence": 0.5,
+      "reasoning": "Overdue by 42 days. A polite nudge should be enough at this stage.",
+      "outstanding": 22000,
+      "statutoryInterest": 401.37
+    }
+  ],
+  "lettersDrafted": [],
+  "heldForHuman": [
+    "Bharat Auto Components Ltd",
+    "Sterling Engineering Pvt Ltd",
+    "Nova Electricals",
+    "Deccan Fabricators",
+    "Pinnacle Motors",
+    "Vertex Plastics"
+  ],
+  "log": [
+    {
+      "timestamp": "2026-07-29T06:50:06.021Z",
+      "agent": "Calculator",
+      "subject": "Portfolio",
+      "decision": "₹22,22,500 outstanding, ₹1,57,212 interest accrued",
+      "reasoning": "Applied the 45-day appointed-day rule across 27 invoices."
+    },
+    {
+      "timestamp": "2026-07-29T06:50:06.063Z",
+      "agent": "System",
+      "subject": "Risk Judge",
+      "decision": "Used deterministic rules",
+      "reasoning": "GEMINI_API_KEY not set — fell back to built-in posture rules so the run could complete."
+    },
+    {
+      "timestamp": "2026-07-29T06:50:06.063Z",
+      "agent": "System",
+      "subject": "Bharat Auto Components Ltd",
+      "decision": "Held for human review",
+      "reasoning": "Risk Judge confidence 0.50 is below the 0.60 gate. Nothing sent."
+    },
+    {
+      "timestamp": "2026-07-29T06:50:06.063Z",
+      "agent": "System",
+      "subject": "Sterling Engineering Pvt Ltd",
+      "decision": "Held for human review",
+      "reasoning": "Risk Judge confidence 0.50 is below the 0.60 gate. Nothing sent."
+    },
+    {
+      "timestamp": "2026-07-29T06:50:06.063Z",
+      "agent": "System",
+      "subject": "Nova Electricals",
+      "decision": "Held for human review",
+      "reasoning": "Risk Judge confidence 0.50 is below the 0.60 gate. Nothing sent."
+    },
+    {
+      "timestamp": "2026-07-29T06:50:06.063Z",
+      "agent": "System",
+      "subject": "Deccan Fabricators",
+      "decision": "Held for human review",
+      "reasoning": "Risk Judge confidence 0.50 is below the 0.60 gate. Nothing sent."
+    },
+    {
+      "timestamp": "2026-07-29T06:50:06.063Z",
+      "agent": "System",
+      "subject": "Pinnacle Motors",
+      "decision": "Held for human review",
+      "reasoning": "Risk Judge confidence 0.50 is below the 0.60 gate. Nothing sent."
+    },
+    {
+      "timestamp": "2026-07-29T06:50:06.063Z",
+      "agent": "System",
+      "subject": "Vertex Plastics",
+      "decision": "Held for human review",
+      "reasoning": "Risk Judge confidence 0.50 is below the 0.60 gate. Nothing sent."
+    }
+  ]
+}

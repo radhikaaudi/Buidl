@@ -1,0 +1,211 @@
+{
+  "runAt": "2026-07-28T16:58:25.618Z",
+  "finishedAt": "2026-07-28T16:59:24.025Z",
+  "geminiConfigured": true,
+  "degraded": false,
+  "summary": {
+    "totalOutstanding": 2222500,
+    "totalInterest": 157212.48,
+    "totalClaim": 2379712.48,
+    "invoiceCount": 27,
+    "buyerCount": 9,
+    "worstDaysOverdue": 223
+  },
+  "postures": [
+    {
+      "buyer": "Bharat Auto Components Ltd",
+      "posture": "tax_angle",
+      "confidence": 0.85,
+      "reasoning": "This buyer represents 64% of your total receivables and continues to make partial payments, so protecting this relationship is critical. Sending a non-adversarial Section 43B(h) notice to their finance team gives them a tax-saving motive to clear the balance without threatening your business relationship.",
+      "outstanding": 1424000,
+      "statutoryInterest": 105665.5
+    },
+    {
+      "buyer": "Sterling Engineering Pvt Ltd",
+      "posture": "formal",
+      "confidence": 0.8,
+      "reasoning": "This account is 223 days overdue with no partial payments made, representing 13% of your receivables. Given the prolonged unresponsiveness on a moderate exposure, issuing a formal demand letter is appropriate to compel payment or prepare for MSME Samadhaan filing.",
+      "outstanding": 288500,
+      "statutoryInterest": 30541.6
+    },
+    {
+      "buyer": "Nova Electricals",
+      "posture": "tax_angle",
+      "confidence": 0.9,
+      "reasoning": "This buyer accounts for 7% of your receivables and is 103 days overdue without recent payments. A factual letter to their finance team highlighting Section 43B(h) tax disallowance provides strong leverage to accelerate payment without damaging goodwill.",
+      "outstanding": 163500,
+      "statutoryInterest": 6887
+    },
+    {
+      "buyer": "Kesari Industries",
+      "posture": "gentle",
+      "confidence": 0.85,
+      "reasoning": "This buyer accounts for 5% of your receivables and is 47 days overdue, but they have a history of making partial payments. A friendly reminder to your usual contact is sufficient to encourage payment without creating friction.",
+      "outstanding": 109500,
+      "statutoryInterest": 1702.34
+    },
+    {
+      "buyer": "Deccan Fabricators",
+      "posture": "tax_angle",
+      "confidence": 0.9,
+      "reasoning": "This account is 133 days overdue with no partial payments, but represents only 4% of your total receivables. Utilizing Section 43B(h) tax leverage with their accounts team offers a firm, professional push to clear the overdue invoices.",
+      "outstanding": 91500,
+      "statutoryInterest": 5540.82
+    },
+    {
+      "buyer": "Orion Tools & Dies",
+      "posture": "gentle",
+      "confidence": 0.85,
+      "reasoning": "This account makes up just 2% of your receivables and is 53 days overdue. A routine, soft follow-up with your primary business contact will help get these invoices cleared.",
+      "outstanding": 55500,
+      "statutoryInterest": 1306.25
+    },
+    {
+      "buyer": "Pinnacle Motors",
+      "posture": "formal",
+      "confidence": 0.75,
+      "reasoning": "This buyer is 217 days overdue on a minor balance of 2% of your total receivables, with no payment progress. A formal demand notice is warranted here as non-payment has extended well beyond reasonable operational limits.",
+      "outstanding": 38500,
+      "statutoryInterest": 4126.66
+    },
+    {
+      "buyer": "Vertex Plastics",
+      "posture": "tax_angle",
+      "confidence": 0.8,
+      "reasoning": "At 83 days overdue and representing 1% of your receivables, this account requires action to prevent further delay. Sending a Section 43B(h) reminder to their finance team gives their accountant a direct reason to process payment.",
+      "outstanding": 29500,
+      "statutoryInterest": 1040.94
+    },
+    {
+      "buyer": "Sunrise Packaging",
+      "posture": "leave_alone",
+      "confidence": 0.8,
+      "reasoning": "This account is only 42 days overdue and constitutes 1% of your total receivables balance. Chasing this small amount so early risks unnecessary friction over a standard payment cycle delay.",
+      "outstanding": 22000,
+      "statutoryInterest": 401.37
+    }
+  ],
+  "lettersDrafted": [
+    "Bharat Auto Components Ltd",
+    "Sterling Engineering Pvt Ltd",
+    "Nova Electricals",
+    "Deccan Fabricators",
+    "Pinnacle Motors",
+    "Vertex Plastics"
+  ],
+  "heldForHuman": [],
+  "log": [
+    {
+      "timestamp": "2026-07-28T16:58:25.618Z",
+      "agent": "Calculator",
+      "subject": "Portfolio",
+      "decision": "₹22,22,500 outstanding, ₹1,57,212 interest accrued",
+      "reasoning": "Applied the 45-day appointed-day rule across 27 invoices."
+    },
+    {
+      "timestamp": "2026-07-28T16:58:39.541Z",
+      "agent": "RiskJudge",
+      "subject": "Bharat Auto Components Ltd",
+      "decision": "Confirmed tax_angle",
+      "reasoning": "This buyer represents 64% of your total receivables and continues to make partial payments, so protecting this relationship is critical. Sending a non-adversarial Section 43B(h) notice to their finance team gives them a tax-saving motive to clear the balance without threatening your business relationship."
+    },
+    {
+      "timestamp": "2026-07-28T16:58:39.541Z",
+      "agent": "RiskJudge",
+      "subject": "Sterling Engineering Pvt Ltd",
+      "decision": "Confirmed formal",
+      "reasoning": "This account is 223 days overdue with no partial payments made, representing 13% of your receivables. Given the prolonged unresponsiveness on a moderate exposure, issuing a formal demand letter is appropriate to compel payment or prepare for MSME Samadhaan filing."
+    },
+    {
+      "timestamp": "2026-07-28T16:58:39.541Z",
+      "agent": "RiskJudge",
+      "subject": "Nova Electricals",
+      "decision": "Confirmed tax_angle",
+      "reasoning": "This buyer accounts for 7% of your receivables and is 103 days overdue without recent payments. A factual letter to their finance team highlighting Section 43B(h) tax disallowance provides strong leverage to accelerate payment without damaging goodwill."
+    },
+    {
+      "timestamp": "2026-07-28T16:58:39.541Z",
+      "agent": "RiskJudge",
+      "subject": "Kesari Industries",
+      "decision": "Confirmed gentle",
+      "reasoning": "This buyer accounts for 5% of your receivables and is 47 days overdue, but they have a history of making partial payments. A friendly reminder to your usual contact is sufficient to encourage payment without creating friction."
+    },
+    {
+      "timestamp": "2026-07-28T16:58:39.541Z",
+      "agent": "RiskJudge",
+      "subject": "Deccan Fabricators",
+      "decision": "Confirmed tax_angle",
+      "reasoning": "This account is 133 days overdue with no partial payments, but represents only 4% of your total receivables. Utilizing Section 43B(h) tax leverage with their accounts team offers a firm, professional push to clear the overdue invoices."
+    },
+    {
+      "timestamp": "2026-07-28T16:58:39.541Z",
+      "agent": "RiskJudge",
+      "subject": "Orion Tools & Dies",
+      "decision": "Confirmed gentle",
+      "reasoning": "This account makes up just 2% of your receivables and is 53 days overdue. A routine, soft follow-up with your primary business contact will help get these invoices cleared."
+    },
+    {
+      "timestamp": "2026-07-28T16:58:39.541Z",
+      "agent": "RiskJudge",
+      "subject": "Pinnacle Motors",
+      "decision": "Confirmed formal",
+      "reasoning": "This buyer is 217 days overdue on a minor balance of 2% of your total receivables, with no payment progress. A formal demand notice is warranted here as non-payment has extended well beyond reasonable operational limits."
+    },
+    {
+      "timestamp": "2026-07-28T16:58:39.541Z",
+      "agent": "RiskJudge",
+      "subject": "Vertex Plastics",
+      "decision": "Confirmed tax_angle",
+      "reasoning": "At 83 days overdue and representing 1% of your receivables, this account requires action to prevent further delay. Sending a Section 43B(h) reminder to their finance team gives their accountant a direct reason to process payment."
+    },
+    {
+      "timestamp": "2026-07-28T16:58:39.542Z",
+      "agent": "RiskJudge",
+      "subject": "Sunrise Packaging",
+      "decision": "Posture gentle → leave_alone",
+      "reasoning": "This account is only 42 days overdue and constitutes 1% of your total receivables balance. Chasing this small amount so early risks unnecessary friction over a standard payment cycle delay."
+    },
+    {
+      "timestamp": "2026-07-28T16:58:48.959Z",
+      "agent": "Writer",
+      "subject": "Bharat Auto Components Ltd",
+      "decision": "Drafted a \"tax_angle\" letter",
+      "reasoning": "The email adopts a helpful, compliance-focused posture suited for a buyer's finance team. It highlights Section 43B(h) of the Income Tax Act to show that clearing the ₹14,24,000 balance directly benefits the buyer by protecting a ₹3,56,000 tax deduction. The statutory interest is mentioned neutrally as an estimate (₹1,05,666) without sounding adversarial, maintaining a professional business relationship."
+    },
+    {
+      "timestamp": "2026-07-28T16:58:56.869Z",
+      "agent": "Writer",
+      "subject": "Sterling Engineering Pvt Ltd",
+      "decision": "Drafted a \"formal\" letter",
+      "reasoning": "Adopted a formal posture appropriate for an overdue account of 223 days. Factually referenced the MSMED Act 45-day requirement, provided the estimated statutory interest, mentioned MSME Samadhaan availability, and ensured amounts follow Indian formatting rules without placeholder text."
+    },
+    {
+      "timestamp": "2026-07-28T16:59:06.584Z",
+      "agent": "Writer",
+      "subject": "Nova Electricals",
+      "decision": "Drafted a \"tax_angle\" letter",
+      "reasoning": "The email adopts a helpful, tax-focused posture aimed at the buyer's finance team. It explains the mutual benefit of clearing the balance under Section 43B(h) to protect their tax deduction of ₹40,875, while neutrally noting the estimated statutory interest of ₹6,887 without taking an aggressive stance."
+    },
+    {
+      "timestamp": "2026-07-28T16:59:14.228Z",
+      "agent": "Writer",
+      "subject": "Deccan Fabricators",
+      "decision": "Drafted a \"tax_angle\" letter",
+      "reasoning": "Drafted from the supplier's perspective using a tax-focused tone. It gently highlights Section 43B(h) tax deduction risks (₹22,875) and neutrally notes the estimated statutory interest (₹5,541) without threatening, while keeping text under 200 words and properly formatted with double line breaks."
+    },
+    {
+      "timestamp": "2026-07-28T16:59:23.784Z",
+      "agent": "Writer",
+      "subject": "Pinnacle Motors",
+      "decision": "Drafted a \"formal\" letter",
+      "reasoning": "Adopted a formal, firm, and courteous tone suitable for a significantly overdue payment (217 days). Factually referenced the 45-day MSMED Act limit, framed the statutory interest of ₹4,127 as an estimate, and mentioned MSME Samadhaan strictly as an available legal remedy without using aggressive or emotional language."
+    },
+    {
+      "timestamp": "2026-07-28T16:59:24.023Z",
+      "agent": "Writer",
+      "subject": "Vertex Plastics",
+      "decision": "Fell back to a template",
+      "reasoning": "Gemini call failed: {\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 5, model: gemini-3.6-flash\\nPlease retry in 35.338947319s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://ai.google.dev/gemini-api/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"location\":\"global\",\"model\":\"gemini-3.6-flash\"},\"quotaValue\":\"5\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"35s\"}]}}"
+    }
+  ]
+}

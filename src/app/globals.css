@@ -10,12 +10,57 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* Muted text.
+     Replaces slate-500 and slate-600, which were being used for labels,
+     captions and metadata all over the app and both fail WCAG AA on this
+     background — slate-600 measures 2.66:1 and slate-500 4.24:1 against
+     #05070a, where normal text needs 4.5:1.
+     This sits at 5.8:1 on the page, 5.6:1 on the darkest panel (#0b0f14):
+     still clearly quieter than slate-400 body text at 7.9:1, but readable.
+     One tier rather than two, because three sub-4.5:1 greys were never a
+     hierarchy — they were three shades of hard-to-read. */
+  --color-muted: #7c8ba3;
+
+  /* Border token, for shadcn-convention components that expect `border-border`.
+     Pure white is the right base on a dark theme: Tailwind's opacity modifier
+     resolves `border-border/30` to white at 30%, which makes it exactly
+     equivalent to the `border-white/30` idiom used everywhere else in this
+     codebase. Without this token, `border-border/*` compiles to nothing and the
+     border silently disappears. */
+  --color-border: #ffffff;
 }
 
 html {
   scroll-behavior: smooth;
   /* Sticky nav must not cover the heading of a jumped-to section. */
   scroll-padding-top: 5rem;
+}
+
+/* ── Focus ring ────────────────────────────────────────────────────────────
+   One rule so every button, link, input and textarea gets a visible keyboard
+   indicator, instead of each component having to remember. Several inputs set
+   `outline-none` and replaced it with only a border tint at 40% opacity, which
+   is far too quiet to be the sole focus signal.
+
+   :focus-visible rather than :focus, so a mouse click does not leave a ring
+   behind but tabbing always shows one. Emerald-400 measures 10.5:1 against the
+   page background — well past the 3:1 required for non-text indicators. */
+
+:focus-visible {
+  outline: 2px solid #34d399;
+  outline-offset: 2px;
+  border-radius: inherit;
+}
+
+/* Tailwind v4's Preflight sets `cursor: default` on buttons, unlike v3. Every
+   button in this app was relying on the old default, so they all stopped
+   showing a pointer. Restore it for enabled buttons only — a disabled control
+   should not look clickable. */
+
+button:not(:disabled),
+[role='button']:not(:disabled) {
+  cursor: pointer;
 }
 
 body {
@@ -25,25 +70,14 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* ── Scroll reveal ─────────────────────────────────────────────────────────
-   Elements start shifted and transparent; .is-visible is added by an
-   IntersectionObserver. Kept in CSS so the GPU handles it and no layout
-   thrashes during scroll. */
+/* ── Notes on what lives here vs. in Motion ────────────────────────────────
+   Scroll reveals, the hero panel's tilt and its decision sequence moved to
+   Motion (see Reveal.tsx, HeroVisual.tsx) — they are event- and viewport-driven,
+   which is what Motion is good at.
 
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition:
-    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-  transition-delay: var(--reveal-delay, 0ms);
-  will-change: opacity, transform;
-}
-
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
-}
+   What stays in CSS is everything that loops forever. A compositor-only
+   keyframe costs nothing per frame; a JS-driven equivalent would keep the main
+   thread awake for as long as the tab is open. */
 
 /* Slow, continuous drift behind the hero. */
 @keyframes aurora {
@@ -77,38 +111,113 @@ body {
   animation: ping-soft 2s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
-/* A row sliding into the mock dashboard. */
-@keyframes slide-in-row {
-  from {
-    opacity: 0;
-    transform: translateX(12px);
+/* The "deciding" dot in the hero, while the agent is still thinking. */
+@keyframes thinking-dot {
+  0%,
+  100% {
+    opacity: 0.3;
   }
-  to {
+  50% {
     opacity: 1;
-    transform: none;
   }
 }
 
-.slide-in-row {
-  animation: slide-in-row 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+.thinking-dot {
+  animation: thinking-dot 1s ease-in-out infinite;
+}
+
+/* ── Marquee ───────────────────────────────────────────────────────────────
+   The track holds two identical copies of its children. Translating each by
+   exactly -100% of its own width lands copy two precisely where copy one
+   started, so the loop has no visible seam. Any gap must be carried by the
+   items themselves (px-*), never by a gap on the flex parent, or the seam
+   spacing differs from the spacing between items and the join becomes obvious. */
+
+@keyframes marquee-track {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+.marquee-track {
+  animation: marquee-track linear infinite;
+  /* animation-duration is set inline, per instance. */
+}
+
+/* ── Animated gradient text ────────────────────────────────────────────────
+   Used on the one phrase in the hero headline that carries the promise. The
+   gradient is wider than the text and slides, so the highlight sweeps across
+   the glyphs rather than the whole phrase pulsing. */
+
+@keyframes text-sweep {
+  to {
+    background-position: 200% center;
+  }
+}
+
+.text-sweep {
+  background-image: linear-gradient(
+    100deg,
+    #ffffff 0%,
+    #6ee7b7 25%,
+    #34d399 40%,
+    #ffffff 60%,
+    #ffffff 100%
+  );
+  background-size: 200% auto;
+  background-position: 0% center;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: text-sweep 6s linear infinite;
 }
 
 /* Respect the OS setting. Motion is decoration here — content must never
-   depend on an animation having run. */
+   depend on an animation having run.
+
+   Motion's own components are covered by <MotionProvider reducedMotion="user">;
+   this block handles the looping CSS animations, which Motion cannot see. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-
   .aurora,
   .ping-soft,
-  .slide-in-row {
+  .thinking-dot,
+  .marquee-track,
+  .text-sweep {
     animation: none;
+  }
+
+  /* The marquee stops moving, so let the row wrap and be readable instead of
+     clipping half of it off the right edge. */
+  .marquee {
+    overflow: visible;
+    mask-image: none;
+  }
+
+  .marquee-track,
+  .marquee-group {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  /* The duplicate track and the repeated groups exist only to make the loop
+     seamless. Once nothing is looping they are just the same list printed
+     several times, so show exactly one copy. */
+  .marquee-track[aria-hidden='true'],
+  .marquee-group:not(:first-child) {
+    display: none;
+  }
+
+  /* Keep the sweep colours legible without the animation. */
+  .text-sweep {
+    background-image: none;
+    -webkit-text-fill-color: currentColor;
+    color: #6ee7b7;
   }
 }

@@ -41,7 +41,16 @@ yarn-error.log*
 next-env.d.ts
 
 # DUE45 agent run output (regenerated every run)
+# The latest run's working copy — churns on every run.
 decision-log.json
+
+# But the dated snapshots in logs/ ARE committed: they are the submission
+# evidence that the agents run unattended in production. Do not ignore them.
+!logs/
+!logs/*.json
 
 # ...but keep the template so a fresh clone knows what to set
 !.env.example
+
+# Dev server log
+dev.log

@@ -3,6 +3,10 @@ import Link from 'next/link';
 import { Reveal } from '@/components/landing/Reveal';
 import { Counter } from '@/components/landing/Counter';
 import { HeroVisual } from '@/components/landing/HeroVisual';
+import { MotionProvider } from '@/components/landing/MotionProvider';
+import { ScrollProgress } from '@/components/landing/ScrollProgress';
+import { Marquee } from '@/components/landing/Marquee';
+import { SpotlightCard } from '@/components/landing/SpotlightCard';
 
 export const metadata: Metadata = {
   title: 'DUE45 — get paid without the awkward chase',
@@ -12,19 +16,21 @@ export const metadata: Metadata = {
 
 export default function Landing() {
   return (
-    <div className="bg-[#05070a] text-slate-200">
-      <Nav />
-      <Hero />
-      <LogoStrip />
-      <Stats />
-      <HowItWorks />
-      <Features />
-      <TheLever />
-      <Pricing />
-      <Testimonials />
-      <ClosingCta />
-      <Footer />
-    </div>
+    <MotionProvider>
+      <div className="bg-[#05070a] text-slate-200">
+        <Nav />
+        <Hero />
+        <LogoStrip />
+        <Stats />
+        <HowItWorks />
+        <Features />
+        <TheLever />
+        <Pricing />
+        <Testimonials />
+        <ClosingCta />
+        <Footer />
+      </div>
+    </MotionProvider>
   );
 }
 
@@ -33,6 +39,7 @@ export default function Landing() {
 function Nav() {
   return (
     <header className="sticky top-0 z-50 border-b border-white/5 bg-[#05070a]/80 backdrop-blur-xl">
+      <ScrollProgress />
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5 sm:px-8">
         <Link href="/" className="text-lg font-bold tracking-tight text-white">
           DUE<span className="text-emerald-400">45</span>
@@ -88,7 +95,7 @@ function Hero() {
             <h1 className="mt-6 text-[2.6rem] font-bold leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-[4.1rem]">
               Get paid without
               <br />
-              the awkward chase.
+              <span className="text-sweep">the awkward chase.</span>
             </h1>
           </Reveal>
 
@@ -122,7 +129,7 @@ function Hero() {
           </Reveal>
 
           <Reveal delay={320}>
-            <p className="mt-5 text-sm text-slate-500">
+            <p className="mt-5 text-sm text-muted">
               Free to see what you&rsquo;re owed · No card · Nothing sent without your approval
             </p>
           </Reveal>
@@ -143,17 +150,23 @@ function LogoStrip() {
     <section className="border-y border-white/5 bg-white/[0.015]">
       <div className="mx-auto max-w-6xl px-5 py-7 sm:px-8">
         <Reveal>
-          <p className="text-center text-xs uppercase tracking-[0.2em] text-slate-600">
+          <p className="text-center text-xs uppercase tracking-[0.2em] text-muted">
             Reads your books straight out of
           </p>
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-x-10 gap-y-4 text-base font-semibold text-slate-600">
-            {['Tally', 'Zoho Books', 'QuickBooks', 'Busy', 'Excel / CSV'].map((n) => (
-              <span key={n} className="transition-colors hover:text-slate-400">
-                {n}
-              </span>
-            ))}
-          </div>
         </Reveal>
+
+        {/* Spacing lives on the items, not as a gap on the track — see the
+            marquee note in globals.css. */}
+        <Marquee className="mt-5" durationSec={30} repeat={3}>
+          {['Tally', 'Zoho Books', 'QuickBooks', 'Busy', 'Excel / CSV'].map((n) => (
+            <span
+              key={n}
+              className="px-7 text-base font-semibold whitespace-nowrap text-muted transition-colors hover:text-slate-300"
+            >
+              {n}
+            </span>
+          ))}
+        </Marquee>
       </div>
     </section>
   );
@@ -166,7 +179,7 @@ function Stats() {
     <section className="border-b border-white/5">
       <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
         <Reveal>
-          <p className="text-center text-xs uppercase tracking-[0.2em] text-slate-600">
+          <p className="text-center text-xs uppercase tracking-[0.2em] text-muted">
             From the demo portfolio, computed live
           </p>
         </Reveal>
@@ -194,7 +207,7 @@ function Stats() {
                 >
                   {s.value}
                 </p>
-                <p className="mt-2 text-sm leading-relaxed text-slate-500">{s.label}</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{s.label}</p>
               </div>
             </Reveal>
           ))}
@@ -243,14 +256,14 @@ function HowItWorks() {
         <div className="mt-14 grid gap-6 md:grid-cols-3">
           {STEPS.map((step, i) => (
             <Reveal key={step.n} delay={i * 120}>
-              <div className="group h-full rounded-2xl border border-white/10 bg-white/[0.02] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-emerald-500/30 hover:bg-white/[0.04]">
+              <SpotlightCard className="border border-white/10 bg-white/[0.02] p-7 transition-colors duration-300 hover:border-emerald-500/30">
                 <span className="font-mono text-sm text-emerald-400/70">{step.n}</span>
                 <h3 className="mt-4 text-xl font-semibold text-white">{step.title}</h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-slate-400">{step.body}</p>
-                <p className="mt-5 border-t border-white/5 pt-4 text-xs uppercase tracking-wider text-slate-600">
+                <p className="mt-5 border-t border-white/5 pt-4 text-xs uppercase tracking-wider text-muted">
                   {step.detail}
                 </p>
-              </div>
+              </SpotlightCard>
             </Reveal>
           ))}
         </div>
@@ -305,13 +318,13 @@ function Features() {
         <div className="mt-14 grid gap-6 md:grid-cols-2">
           {FEATURES.map((f, i) => (
             <Reveal key={f.title} delay={i * 100}>
-              <div className="group h-full rounded-2xl border border-white/10 bg-[#080b10] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-emerald-500/30">
+              <SpotlightCard className="border border-white/10 bg-[#080b10] p-7 transition-colors duration-300 hover:border-emerald-500/30">
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400 ring-1 ring-emerald-500/20 transition-transform duration-300 group-hover:scale-110">
                   {f.icon}
                 </div>
                 <h3 className="mt-5 text-xl font-semibold text-white">{f.title}</h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-slate-400">{f.body}</p>
-              </div>
+              </SpotlightCard>
             </Reveal>
           ))}
         </div>
@@ -398,7 +411,7 @@ function TheLever() {
                     {item.k}
                   </p>
                   <p className="mt-2 text-[15px] leading-relaxed text-slate-400">{item.v}</p>
-                  <p className="mt-3 font-mono text-xs text-slate-600">{item.c}</p>
+                  <p className="mt-3 font-mono text-xs text-muted">{item.c}</p>
                 </div>
               ))}
             </div>
@@ -468,8 +481,9 @@ function Pricing() {
             },
           ].map((p, i) => (
             <Reveal key={p.name} delay={i * 110}>
-              <div
-                className={`flex h-full flex-col rounded-2xl border p-7 transition-all duration-300 ${
+              <SpotlightCard
+                lift={p.featured ? 6 : 4}
+                className={`border p-7 transition-colors duration-300 ${
                   p.featured
                     ? 'border-emerald-500/40 bg-emerald-500/[0.04] shadow-2xl shadow-emerald-500/10 lg:-mt-4 lg:pb-11'
                     : 'border-white/10 bg-white/[0.02] hover:border-white/20'
@@ -483,7 +497,7 @@ function Pricing() {
                 <h3 className="text-sm font-medium text-slate-400">{p.name}</h3>
                 <p className="mt-3 flex items-baseline gap-2">
                   <span className="text-4xl font-bold tracking-tight text-white">{p.price}</span>
-                  <span className="text-sm text-slate-500">{p.unit}</span>
+                  <span className="text-sm text-muted">{p.unit}</span>
                 </p>
                 <p className="mt-4 text-[15px] leading-relaxed text-slate-400">{p.body}</p>
 
@@ -506,7 +520,7 @@ function Pricing() {
                 >
                   {p.cta}
                 </Link>
-              </div>
+              </SpotlightCard>
             </Reveal>
           ))}
         </div>
@@ -530,7 +544,7 @@ function Testimonials() {
               Sample copy — not real customers
             </span>
           </div>
-          <p className="mt-4 max-w-2xl text-slate-500">
+          <p className="mt-4 max-w-2xl text-muted">
             These are illustrative examples written to show the kind of feedback we are building
             for. They are not quotes from real customers, and we will not publish any until they
             are.
@@ -566,7 +580,7 @@ function Testimonials() {
                 </blockquote>
                 <figcaption className="mt-6 border-t border-white/5 pt-4">
                   <p className="text-sm font-medium text-slate-400">{t.name}</p>
-                  <p className="mt-0.5 text-xs text-slate-600">{t.meta}</p>
+                  <p className="mt-0.5 text-xs text-muted">{t.meta}</p>
                 </figcaption>
               </figure>
             </Reveal>
@@ -629,7 +643,7 @@ function Footer() {
             <p className="text-lg font-bold text-white">
               DUE<span className="text-emerald-400">45</span>
             </p>
-            <p className="mt-3 text-sm leading-relaxed text-slate-500">
+            <p className="mt-3 text-sm leading-relaxed text-muted">
               An AI agent that helps Indian MSME suppliers collect what their buyers already owe
               them — principal and statutory interest both.
             </p>
@@ -638,7 +652,7 @@ function Footer() {
           <div className="flex gap-14 text-sm">
             <div>
               <p className="font-medium text-white">Product</p>
-              <ul className="mt-4 space-y-2.5 text-slate-500">
+              <ul className="mt-4 space-y-2.5 text-muted">
                 <li>
                   <Link href="/app" className="transition-colors hover:text-white">
                     Open the app
@@ -658,7 +672,7 @@ function Footer() {
             </div>
             <div>
               <p className="font-medium text-white">Useful links</p>
-              <ul className="mt-4 space-y-2.5 text-slate-500">
+              <ul className="mt-4 space-y-2.5 text-muted">
                 <li>
                   <a
                     href="https://udyamregistration.gov.in"
@@ -684,7 +698,7 @@ function Footer() {
           </div>
         </div>
 
-        <p className="mt-12 border-t border-white/5 pt-7 text-xs leading-relaxed text-slate-600">
+        <p className="mt-12 border-t border-white/5 pt-7 text-xs leading-relaxed text-muted">
           DUE45 prepares documents for you to send from your own address. We are not a law firm,
           not a collections agency, and we do not give legal or tax advice. Interest figures are
           estimates based on the MSMED Act and the RBI bank rate you supply, and every calculation

@@ -38,12 +38,12 @@ export function BuyerCard({ buyer, onDraft, drafting }: Props) {
 
           <p className="mt-2 text-sm leading-relaxed text-slate-400">{buyer.reasoning}</p>
 
-          <p className="mt-2 text-sm text-slate-500">
+          <p className="mt-2 text-sm text-muted">
             <span className="text-slate-400">Next: </span>
             {buyer.recommendedAction}
           </p>
 
-          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-xs text-slate-500">
+          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-xs text-muted">
             <span>{buyer.invoices.length} invoice(s)</span>
             <span>oldest {buyer.oldestDaysOverdue}d overdue</span>
             <span>{Math.round(buyer.concentration * 100)}% of your receivables</span>
@@ -83,7 +83,7 @@ export function BuyerCard({ buyer, onDraft, drafting }: Props) {
         <div className="border-t border-white/10 px-4 py-3">
           <table className="w-full text-sm">
             <thead>
-              <tr className="text-left text-xs uppercase tracking-wide text-slate-500">
+              <tr className="text-left text-xs uppercase tracking-wide text-muted">
                 <th className="pb-2 font-medium">Invoice</th>
                 <th className="pb-2 font-medium">Dated</th>
                 <th className="pb-2 font-medium">Due by (statutory)</th>
@@ -119,7 +119,7 @@ export function BuyerCard({ buyer, onDraft, drafting }: Props) {
 
           {showWorkings && (
             <div className="mt-3 rounded-lg border border-white/10 bg-[#05070a] p-3">
-              <p className="mb-2 text-xs font-medium uppercase tracking-wide text-slate-500">
+              <p className="mb-2 text-xs font-medium uppercase tracking-wide text-muted">
                 How this was calculated
               </p>
               <ol className="space-y-1 text-xs leading-relaxed text-slate-400">
@@ -127,7 +127,7 @@ export function BuyerCard({ buyer, onDraft, drafting }: Props) {
                   .find((i) => i.id === showWorkings)
                   ?.interest.workings.map((w, i) => (
                     <li key={i}>
-                      <span className="mr-2 text-slate-600">{i + 1}.</span>
+                      <span className="mr-2 text-muted">{i + 1}.</span>
                       {w}
                     </li>
                   ))}

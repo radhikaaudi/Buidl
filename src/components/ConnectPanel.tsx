@@ -119,7 +119,7 @@ export function ConnectPanel({ onInvoices, onError }: Props) {
             className={`flex-1 rounded-lg px-4 py-2 text-sm font-medium transition-all ${
               mode === key
                 ? 'bg-white/[0.07] text-white shadow-sm'
-                : 'text-slate-500 hover:text-slate-300'
+                : 'text-muted hover:text-slate-300'
             }`}
           >
             {label}
@@ -170,7 +170,7 @@ export function ConnectPanel({ onInvoices, onError }: Props) {
             <p className="mt-5 text-lg font-medium text-white">
               {dragging ? 'Drop it here' : 'Drag your CSV here'}
             </p>
-            <p className="mt-2 text-sm text-slate-500">
+            <p className="mt-2 text-sm text-muted">
               or{' '}
               <button
                 onClick={() => fileRef.current?.click()}
@@ -192,7 +192,7 @@ export function ConnectPanel({ onInvoices, onError }: Props) {
               }}
             />
 
-            <p className="mt-6 text-xs leading-relaxed text-slate-600">
+            <p className="mt-6 text-xs leading-relaxed text-muted">
               We read your column names automatically — there is no template to fill in.
               <br />
               Works with exports from Tally, Zoho Books, QuickBooks, Busy and Excel.
@@ -214,10 +214,13 @@ export function ConnectPanel({ onInvoices, onError }: Props) {
                 'Bharat Auto Components Ltd\tSPW/1000\t13/01/2026\t284000\n' +
                 'Sterling Engineering\tSPW/1007\t02/12/2025\t118000'
               }
-              className="mt-3 w-full resize-y rounded-xl border border-white/10 bg-[#05070a] p-4 font-mono text-[13px] leading-relaxed text-slate-200 outline-none transition placeholder:text-slate-700 focus:border-emerald-500/40"
+              /* The placeholder carries the expected column format — it is the
+                 only place that is shown. slate-700 rendered it at ~1.6:1,
+                 which hid the instructions rather than softening them. */
+              className="mt-3 w-full resize-y rounded-xl border border-white/10 bg-[#05070a] p-4 font-mono text-[13px] leading-relaxed text-slate-200 transition placeholder:text-muted focus:border-emerald-500/40"
             />
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-              <p className="text-xs text-slate-600">
+              <p className="text-xs text-muted">
                 Include the header row. Tabs or commas both work.
               </p>
               <button
@@ -276,14 +279,14 @@ export function ConnectPanel({ onInvoices, onError }: Props) {
             </svg>
             <div>
               <p className="text-sm font-medium text-slate-200">{title}</p>
-              <p className="mt-0.5 text-xs leading-relaxed text-slate-500">{body}</p>
+              <p className="mt-0.5 text-xs leading-relaxed text-muted">{body}</p>
             </div>
           </div>
         ))}
       </div>
 
       {/* Honest about what does not exist yet */}
-      <p className="mx-auto mt-8 max-w-3xl text-center text-xs leading-relaxed text-slate-600">
+      <p className="mx-auto mt-8 max-w-3xl text-center text-xs leading-relaxed text-muted">
         Direct sync with Tally and Zoho Books is on the way. For now, export your outstanding
         report and drop the file in — it takes about a minute.
       </p>
